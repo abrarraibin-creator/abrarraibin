@@ -3,18 +3,22 @@
   "name": "abrar-raibin-site",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-17",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": [
+      "/api/*"
+    ]
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "abrar-site-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "3620a856-f018-4463-a2c0-3b67a5475b7d",
       "migrations_dir": "worker"
     }
   ],
