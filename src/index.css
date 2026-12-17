@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #f2f8ff;
+    --bg-surface: rgba(255, 255, 255, 0.72);
+    --bg-elevated: rgba(235, 245, 255, 0.8);
+    --text-primary: #0b162c;
+    --text-secondary: #4a5d7a;
+    --border-subtle: rgba(14, 165, 233, 0.16);
+    --accent-sky: #0ea5e9;
+    --accent-blue: #2563eb;
+  }
+
+  .dark {
+    --bg-canvas: #050b18;
+    --bg-surface: rgba(13, 24, 46, 0.68);
+    --bg-elevated: rgba(19, 34, 64, 0.78);
+    --text-primary: #f0f7ff;
+    --text-secondary: #98aecb;
+    --border-subtle: rgba(56, 189, 248, 0.18);
+    --accent-sky: #38bdf8;
+    --accent-blue: #60a5fa;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', 'Hind Siliguri', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Luminous Sky-Blue Startup Mesh Background */
+.sky-aurora-bg {
+  background-color: #f2f8ff;
+  background-image:
+    radial-gradient(at 12% 8%, rgba(56, 189, 248, 0.24) 0px, transparent 50%),
+    radial-gradient(at 88% 12%, rgba(59, 130, 246, 0.2) 0px, transparent 48%),
+    radial-gradient(at 78% 72%, rgba(34, 211, 238, 0.15) 0px, transparent 52%),
+    radial-gradient(at 15% 85%, rgba(99, 102, 241, 0.12) 0px, transparent 50%);
+}
+
+.dark .sky-aurora-bg {
+  background-color: #050b18;
+  background-image:
+    radial-gradient(at 12% 8%, rgba(14, 165, 233, 0.22) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(37, 99, 235, 0.22) 0px, transparent 48%),
+    radial-gradient(at 75% 75%, rgba(6, 182, 212, 0.14) 0px, transparent 50%),
+    radial-gradient(at 18% 85%, rgba(79, 70, 229, 0.15) 0px, transparent 50%);
+}
+
+/* iOS 26 Liquid Glass Material */
+.liquid-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(240, 249, 255, 0.56) 100%
+  );
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 14px 40px -14px rgba(14, 165, 233, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .liquid-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 30, 58, 0.72) 0%,
+    rgba(10, 20, 40, 0.54) 100%
+  );
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  box-shadow:
+    0 18px 46px -14px rgba(2, 132, 199, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.liquid-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(224, 242, 254, 0.65) 100%
+  );
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 6px 20px -6px rgba(14, 165, 233, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .liquid-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(23, 42, 78, 0.78) 0%,
+    rgba(12, 25, 50, 0.62) 100%
+  );
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  box-shadow:
+    0 8px 24px -6px rgba(2, 132, 199, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(14, 165, 233, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.dark .studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@keyframes testimonialMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-testimonial-marquee {
+  display: flex;
+  width: max-content;
+  animation: testimonialMarquee 38s linear infinite;
+}
+
+.animate-testimonial-marquee:hover,
+.animate-testimonial-marquee.paused {
+  animation-play-state: paused;
+}
